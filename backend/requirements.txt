@@ -9,6 +9,7 @@ Pillow==11.3.0
 plyer==2.1.0
 pydantic==2.11.7
 pydantic_settings==2.10.1
+python-dotenv==1.1.0
 PyPDF2==3.0.1
 qrcode==8.2
 Requests==2.32.5

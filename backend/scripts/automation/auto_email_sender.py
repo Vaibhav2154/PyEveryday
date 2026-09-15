@@ -5,21 +5,24 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email import encoders
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class EmailSender:
     def __init__(self, config_file="email_config.json"):
         self.config = self.load_config(config_file)
-    
+
     def load_config(self, config_file):
         if os.path.exists(config_file):
             with open(config_file, 'r') as f:
                 return json.load(f)
         else:
             return {
-                "smtp_server": "smtp.gmail.com",
-                "smtp_port": 587,
-                "sender_email": "",
-                "sender_password": ""
+                "smtp_server": os.getenv("SMTP_SERVER", "smtp.gmail.com"),
+                "smtp_port": int(os.getenv("SMTP_PORT", "587")),
+                "sender_email": os.getenv("EMAIL_ADDRESS", ""),
+                "sender_password": os.getenv("EMAIL_PASSWORD", ""),
             }
     
     def send_email(self, recipient, subject, body, attachments=None):
