@@ -7,7 +7,7 @@ class CurrencyConverter:
     def __init__(self, api_key=None):
         self.api_key = api_key
         self.base_url = "https://api.exchangerate-api.com/v4/latest"
-        self.fallback_url = "https://api.fixer.io/latest"
+        self.fallback_url = "https://allratestoday.com/api/compat/fixer/latest"
         
         self.common_currencies = {
             'USD': 'US Dollar',
@@ -43,9 +43,6 @@ class CurrencyConverter:
     def get_fallback_rates(self, base_currency='USD'):
         try:
             params = {'base': base_currency.upper()}
-            if self.api_key:
-                params['access_key'] = self.api_key
-            
             response = requests.get(self.fallback_url, params=params, timeout=10)
             data = response.json()
             
